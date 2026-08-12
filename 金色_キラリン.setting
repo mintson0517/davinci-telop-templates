@@ -176,7 +176,7 @@
 						ImageSource1 = Input { Value = 1, },
 						ColorFile1 = Input { Value = "/Users/Mintson/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Templates/Edit/Titles/テロップテンプレ/金色テクスチャー.png", },
 						Softness1 = Input { Value = 1, },
-						StyledText = Input { Value = "激闘", },
+						StyledText = Input { Value = "テキスト", },
 						Font = Input { Value = "Toppan Bunkyu Midashi Gothic", },
 						Style = Input { Value = "Extrabold", },
 						Size = Input { Value = 0.09, },
