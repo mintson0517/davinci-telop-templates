@@ -15,12 +15,6 @@
 					Name = "フォント",
 					Page = "テキスト",
 				},
-				FontStyleControl = InstanceInput {
-					SourceOp = "Template",
-					Source = "Style",
-					Name = "フォントスタイル",
-					Page = "テキスト",
-				},
 				SizeControl = InstanceInput {
 					SourceOp = "Template",
 					Source = "Size",
@@ -42,7 +36,7 @@
 				LineSpacingControl = InstanceInput {
 					SourceOp = "Template",
 					Source = "LineSpacing",
-					Name = "行間",
+					Name = "行間隔",
 					Page = "テキスト",
 				},
 				OutlineThicknessControl = InstanceInput {

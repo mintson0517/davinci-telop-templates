@@ -1,0 +1,161 @@
+{
+	Tools = ordered() {
+		MacroTool1 = MacroOperator {
+			Inputs = ordered() {
+				MainText = InstanceInput {
+					SourceOp = "Template",
+					Source = "StyledText",
+					Name = "テロップ文字",
+					Page = "テキスト",
+				},
+				FontControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "Font",
+					Name = "フォント",
+					Page = "テキスト",
+				},
+				SizeControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "Size",
+					Name = "文字サイズ",
+					Page = "テキスト",
+				},
+				PositionControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "Center",
+					Name = "文字位置",
+					Page = "テキスト",
+				},
+				TrackingControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "CharacterSpacing",
+					Name = "文字間隔",
+					Page = "テキスト",
+				},
+				LineSpacingControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "LineSpacing",
+					Name = "行間隔",
+					Page = "テキスト",
+				},
+				BackgroundCenterControl = InstanceInput {
+					SourceOp = "Rectangle1",
+					Source = "Center",
+					Name = "背景位置",
+					Page = "背景",
+				},
+				BackgroundWidthControl = InstanceInput {
+					SourceOp = "Rectangle1",
+					Source = "Width",
+					Name = "背景幅",
+					Page = "背景",
+				},
+				BackgroundHeightControl = InstanceInput {
+					SourceOp = "Rectangle1",
+					Source = "Height",
+					Name = "背景高さ",
+					Page = "背景",
+				},
+				BackgroundOpacityControl = InstanceInput {
+					SourceOp = "Background1",
+					Source = "TopLeftAlpha",
+					Name = "背景透明度",
+					Page = "背景",
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "MediaOut1",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			UserControls = ordered() {
+				Controls = ControlPage { CT_Visible = false, CT_Priority = 0 },
+				["テキスト"] = ControlPage { CT_Visible = true, CT_Priority = 20 },
+				["背景"] = ControlPage { CT_Visible = true, CT_Priority = 10 },
+			},
+			Tools = ordered() {
+				MediaOut1 = MediaOut {
+					Inputs = {
+						Index = Input { Value = "0", },
+						Input = Input {
+							SourceOp = "Merge1",
+							Source = "Output",
+						}
+					},
+					ViewInfo = OperatorInfo { Pos = { 550, 49.5 } },
+				},
+				Merge1 = Merge {
+					Inputs = {
+						Background = Input {
+							SourceOp = "Background1",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "Template",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 440, 49.5 } },
+				},
+				Background1 = Background {
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "Rectangle1",
+							Source = "Mask",
+						},
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						TopLeftRed = Input { Value = 0.850980, },
+						TopLeftGreen = Input { Value = 0.850980, },
+						TopLeftBlue = Input { Value = 0.850980, },
+						TopLeftAlpha = Input { Value = 1, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 220, 82.5 } },
+				},
+				Rectangle1 = RectangleMask {
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						MaskWidth = Input { Value = 1920, },
+						MaskHeight = Input { Value = 1080, },
+						PixelAspect = Input { Value = { 1, 1 }, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						ClippingMode = Input { Value = FuID { "None" }, },
+						Center = Input { Value = { 0.5, 0.5 }, },
+						Width = Input { Value = 0.72, },
+						Height = Input { Value = 0.18, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 110, 82.5 } },
+				},
+				Template = TextPlus {
+					CtrlWZoom = false,
+					Inputs = {
+						Center = Input { Value = { 0.5, 0.5 }, },
+						CharacterSpacing = Input { Value = 1, },
+						LineSpacing = Input { Value = 1, },
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						Type1 = Input { Value = 0, },
+						Red1 = Input { Value = 0.000000, },
+						Green1 = Input { Value = 0.000000, },
+						Blue1 = Input { Value = 0.000000, },
+						StyledText = Input { Value = "テキスト", },
+						Font = Input { Value = "LightNovelPopV2", },
+						Style = Input { Value = "V2", },
+						Size = Input { Value = 0.105, },
+						VerticalJustificationNew = Input { Value = 3, },
+						HorizontalJustificationNew = Input { Value = 3, },
+						TabSpacing = Input { Value = 1, },
+						AdvancedFontControls = Input { Value = 1, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 220, 16.5 } },
+				}
+			},
+		}
+	},
+	ActiveTool = "MacroTool1"
+}

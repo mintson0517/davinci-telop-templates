@@ -1,0 +1,230 @@
+{
+	Tools = ordered() {
+		MacroTool1 = MacroOperator {
+			Inputs = ordered() {
+				MainText = InstanceInput {
+					SourceOp = "Template",
+					Source = "StyledText",
+					Name = "テロップ文字",
+					Page = "テキスト",
+				},
+				FontControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "Font",
+					Name = "フォント",
+					Page = "テキスト",
+				},
+				SizeControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "Size",
+					Name = "文字サイズ",
+					Page = "テキスト",
+				},
+				PositionControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "Center",
+					Name = "位置",
+					Page = "テキスト",
+				},
+				TrackingControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "CharacterSpacing",
+					Name = "文字間隔",
+					Page = "テキスト",
+				},
+				LineSpacingControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "LineSpacing",
+					Name = "行間隔",
+					Page = "テキスト",
+				},
+				TextureFileControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "ColorFile1",
+					Name = "金色テクスチャ",
+					Page = "質感",
+				},
+				TextureSoftnessControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "Softness1",
+					Name = "テクスチャ柔らかさ",
+					Page = "質感",
+				},
+				BlackOutlineThicknessControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "Thickness4",
+					Name = "黒フチ太さ",
+					Page = "フチ",
+				},
+				BlackOutlineSoftnessControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "Softness4",
+					Name = "黒フチ柔らかさ",
+					Page = "フチ",
+				},
+				WhiteOutlineThicknessControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "Thickness5",
+					Name = "白枠太さ",
+					Page = "フチ",
+				},
+				WhiteOutlineSoftnessControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "Softness5",
+					Name = "白枠柔らかさ",
+					Page = "フチ",
+				},
+				ShineWidthControl = InstanceInput {
+					SourceOp = "Rectangle1",
+					Source = "Width",
+					Name = "キラリン幅",
+					Page = "キラリン",
+				},
+				ShineHeightControl = InstanceInput {
+					SourceOp = "Rectangle1",
+					Source = "Height",
+					Name = "キラリン太さ",
+					Page = "キラリン",
+				},
+				ShineAngleControl = InstanceInput {
+					SourceOp = "Rectangle1",
+					Source = "Angle",
+					Name = "キラリン角度",
+					Page = "キラリン",
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "MediaOut1",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			UserControls = ordered() {
+				Controls = ControlPage { CT_Visible = false, CT_Priority = 0 },
+				["テキスト"] = ControlPage { CT_Visible = true, CT_Priority = 30 },
+				["質感"] = ControlPage { CT_Visible = true, CT_Priority = 20 },
+				["フチ"] = ControlPage { CT_Visible = true, CT_Priority = 15 },
+				["キラリン"] = ControlPage { CT_Visible = true, CT_Priority = 10 },
+			},
+			Tools = ordered() {
+				Rectangle1 = RectangleMask {
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						MaskWidth = Input { Value = 1920, },
+						MaskHeight = Input { Value = 1080, },
+						PixelAspect = Input { Value = { 1, 1 }, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						ClippingMode = Input { Value = FuID { "None" }, },
+						Center = Input {
+							SourceOp = "Path1",
+							Source = "Position",
+						},
+						Width = Input { Value = 1, },
+						Height = Input { Value = 0.021, },
+						Angle = Input { Value = 18.5, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 330, 16.5 } },
+				},
+				Path1 = PolyPath {
+					DrawMode = "InsertAndModify",
+					CtrlWZoom = false,
+					Inputs = {
+						Displacement = Input {
+							SourceOp = "Path1ディスプレイス",
+							Source = "Value",
+						},
+						PolyLine = Input {
+							Value = Polyline {
+								Points = {
+									{ Linear = true, LockY = true, X = -0.0920810313075506, Y = 0.0949263502454992, RX = 0.0810313075506445, RY = -0.10038188761593 },
+									{ Linear = true, LockY = true, X = 0.151012891344383, Y = -0.206219312602291, LX = -0.0810313075506445, LY = 0.10038188761593 }
+								}
+							},
+						}
+					},
+				},
+				["Path1ディスプレイス"] = BezierSpline {
+					SplineColor = { Red = 31, Green = 167, Blue = 244 },
+					CtrlWZoom = false,
+					KeyFrames = {
+						[0] = { 0, RH = { 1.66666666666667, -0.0266666666666666 }, Flags = { LockedY = true } },
+						[5] = { -0.0799999999999999, LH = { 3.33333333333333, -0.0533333333333333 }, RH = { 12, 0.242 }, Flags = { Linear = true } },
+						[26] = { 0.919999999999999, LH = { 24.425, 0.248 }, RH = { 28.6666666666667, 0.946666666666666 } },
+						[34] = { 1, LH = { 31.3333333333333, 0.973333333333333 }, Flags = { Linear = true, LockedY = true } }
+					}
+				},
+				MediaOut1 = MediaOut {
+					Inputs = {
+						Index = Input { Value = "0", },
+						Input = Input {
+							SourceOp = "SoftGlow1",
+							Source = "Output",
+						}
+					},
+					ViewInfo = OperatorInfo { Pos = { 440, 49.5 } },
+				},
+				SoftGlow1 = SoftGlow {
+					Inputs = {
+						EffectMask = Input {
+							SourceOp = "Rectangle1",
+							Source = "Mask",
+						},
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						Input = Input {
+							SourceOp = "Template",
+							Source = "Output",
+						}
+					},
+					ViewInfo = OperatorInfo { Pos = { 330, 50.1061 } },
+				},
+				Template = TextPlus {
+					CtrlWZoom = false,
+					Inputs = {
+						Center = Input { Value = { 0.5, 0.5 }, },
+						CharacterSpacing = Input { Value = 1, },
+						LineSpacing = Input { Value = 1, },
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						Enabled3 = Input { Value = 1, },
+						Enabled4 = Input { Value = 1, },
+						Enabled5 = Input { Value = 1, },
+						Type1 = Input { Value = 1, },
+						Red1 = Input { Value = 0, },
+						Green1 = Input { Value = 0, },
+						Blue1 = Input { Value = 0, },
+						ImageSource1 = Input { Value = 1, },
+						ColorFile1 = Input { Value = "/Users/Mintson/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Templates/Edit/Titles/テロップテンプレ/キラリン/金色テクスチャー.png", },
+						Softness1 = Input { Value = 1, },
+						StyledText = Input { Value = "テキスト", },
+						Font = Input { Value = "Toppan Bunkyu Midashi Gothic", },
+						Style = Input { Value = "Extrabold", },
+						Size = Input { Value = 0.09, },
+						VerticalJustificationNew = Input { Value = 3, },
+						HorizontalJustificationNew = Input { Value = 3, },
+						TabSpacing = Input { Value = 1, },
+						AdvancedFontControls = Input { Value = 1, },
+						ElementShape4 = Input { Value = 1, },
+						Thickness4 = Input { Value = 0.055, },
+						OutsideOnly4 = Input { Value = 1, },
+						Red4 = Input { Value = 0, },
+						Green4 = Input { Value = 0, },
+						Blue4 = Input { Value = 0, },
+						Softness4 = Input { Value = 1, },
+						ElementShape5 = Input { Value = 1, },
+						Thickness5 = Input { Value = 0.1, },
+						OutsideOnly5 = Input { Value = 1, },
+						Red5 = Input { Value = 1, },
+						Green5 = Input { Value = 1, },
+						Blue5 = Input { Value = 1, },
+						Softness5 = Input { Value = 1, },
+						Softness3 = Input { Value = 1, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 220, 49.5 } },
+				}
+			},
+		}
+	},
+	ActiveTool = "MacroTool1"
+}
