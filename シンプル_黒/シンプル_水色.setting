@@ -1,0 +1,169 @@
+{
+	Tools = ordered() {
+		MacroTool1 = MacroOperator {
+			Inputs = ordered() {
+				MainText = InstanceInput {
+					SourceOp = "Template",
+					Source = "StyledText",
+					Name = "テロップ文字",
+					Page = "テキスト",
+				},
+				FontControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "Font",
+					Name = "フォント",
+					Page = "テキスト",
+				},
+				SizeControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "Size",
+					Name = "文字サイズ",
+					Page = "テキスト",
+				},
+				PositionControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "Center",
+					Name = "位置",
+					Page = "テキスト",
+				},
+				TrackingControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "CharacterSpacing",
+					Name = "文字間隔",
+					Page = "テキスト",
+				},
+				LineSpacingControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "LineSpacing",
+					Name = "行間隔",
+					Page = "テキスト",
+				},
+				InnerBlackOutlineThicknessControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "Thickness5",
+					Name = "内側黒フチ太さ",
+					Page = "フチ",
+					Default = 0.08,
+				},
+				WhiteOutlineThicknessControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "Thickness6",
+					Name = "白フチ太さ",
+					Page = "フチ",
+					Default = 0.2,
+				},
+				OuterBlackOutlineThicknessControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "Thickness7",
+					Name = "外側黒フチ太さ",
+					Page = "フチ",
+					Default = 0.23,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "MediaOut1",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			UserControls = ordered() {
+				Controls = ControlPage { CT_Visible = false, CT_Priority = 0 },
+				["テキスト"] = ControlPage { CT_Visible = true, CT_Priority = 20 },
+				["フチ"] = ControlPage { CT_Visible = true, CT_Priority = 10 },
+			},
+			Tools = ordered() {
+				MediaOut1 = MediaOut {
+					Inputs = {
+						Index = Input { Value = "0", },
+						Input = Input {
+							SourceOp = "Template",
+							Source = "Output",
+						}
+					},
+					ViewInfo = OperatorInfo { Pos = { 440, 49.5 } },
+				},
+				Template = TextPlus {
+					CtrlWZoom = false,
+					Inputs = {
+						Center = Input { Value = { 0.5, 0.5 }, },
+						CharacterSpacing = Input { Value = 1, },
+						LineSpacing = Input { Value = 1, },
+						Priority7 = Input {
+							Value = Number {
+								Value = 1
+							},
+						},
+						LineJoin5 = Input {
+							Value = Number {
+								Value = 1
+							},
+						},
+						LineJoin7 = Input {
+							Value = Number {
+								Value = 1
+							},
+						},
+						Priority6 = Input {
+							Value = Number {
+								Value = 2
+							},
+						},
+						LineJoin6 = Input {
+							Value = Number {
+								Value = 1
+							},
+						},
+						Priority1 = Input {
+							Value = Number {
+								Value = 4
+							},
+						},
+						Priority5 = Input {
+							Value = Number {
+								Value = 3
+							},
+						},
+						Width = Input { Value = 1920, },
+						Height = Input { Value = 1080, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						SelectElement = Input { Value = 1, },
+						Select = Input { Value = 1, },
+						Enabled5 = Input { Value = 1, },
+						Enabled6 = Input { Value = 1, },
+						Enabled7 = Input { Value = 1, },
+						Type1 = Input { Value = 0, },
+						Red1 = Input { Value = 0.258824, },
+						Green1 = Input { Value = 0.784314, },
+						Blue1 = Input { Value = 1.000000, },
+						StyledText = Input { Value = "テキスト", },
+						Font = Input { Value = "LightNovelPopV2", },
+						Style = Input { Value = "V2", },
+						Size = Input { Value = 0.09, },
+						VerticalJustificationNew = Input { Value = 3, },
+						HorizontalJustificationNew = Input { Value = 3, },
+						TabSpacing = Input { Value = 1, },
+						AdvancedFontControls = Input { Value = 1, },
+						ElementShape5 = Input { Value = 1, },
+						Thickness5 = Input { Value = 0.08, },
+						OutsideOnly5 = Input { Value = 1, },
+						Red5 = Input { Value = 0, },
+						Green5 = Input { Value = 0, },
+						Blue5 = Input { Value = 0, },
+						ElementShape6 = Input { Value = 1, },
+						Thickness6 = Input { Value = 0.2, },
+						OutsideOnly6 = Input { Value = 1, },
+						ElementShape7 = Input { Value = 1, },
+						Thickness7 = Input { Value = 0.23, },
+						OutsideOnly7 = Input { Value = 1, },
+						Red7 = Input { Value = 0, },
+						Green7 = Input { Value = 0, },
+						Blue7 = Input { Value = 0, }
+					},
+					ViewInfo = OperatorInfo { Pos = { 220, 49.5 } },
+				}
+			},
+		}
+	},
+	ActiveTool = "MacroTool1"
+}

@@ -109,9 +109,9 @@
 						Width = Input { Value = 1920, },
 						Height = Input { Value = 1080, },
 						UseFrameFormatSettings = Input { Value = 1, },
-						TopLeftRed = Input { Value = 0.329412, },
-						TopLeftGreen = Input { Value = 0.847059, },
-						TopLeftBlue = Input { Value = 0.415686, },
+						TopLeftRed = Input { Value = 0.000000, },
+						TopLeftGreen = Input { Value = 0.517647, },
+						TopLeftBlue = Input { Value = 0.290196, },
 						TopLeftAlpha = Input { Value = 1, }
 					},
 					ViewInfo = OperatorInfo { Pos = { 220, 82.5 } },
