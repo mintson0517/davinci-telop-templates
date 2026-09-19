@@ -26,6 +26,13 @@
 					Name = "文字位置",
 					Page = "テキスト",
 				},
+				AlignmentControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "HorizontalJustificationNew",
+					Name = "文字揃え",
+					Page = "テキスト",
+					Default = 3,
+				},
 				TrackingControl = InstanceInput {
 					SourceOp = "Template",
 					Source = "CharacterSpacing",
