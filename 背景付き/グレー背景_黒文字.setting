@@ -97,9 +97,10 @@
 				},
 				BackgroundOpacityControl = InstanceInput {
 					SourceOp = "Background1",
-					Source = "TopLeftAlpha",
-					Name = "背景透明度",
+					Source = "BackgroundOpacity",
+					Name = "背景の不透明度",
 					Page = "背景",
+					Default = 1,
 				},
 			},
 			Outputs = {
@@ -141,6 +142,7 @@
 				},
 				Background1 = Background {
 					Inputs = {
+						BackgroundOpacity = Input { Value = 1, },
 						EffectMask = Input {
 							SourceOp = "Rectangle1",
 							Source = "Mask",
@@ -153,10 +155,27 @@
 						TopLeftBlue = Input { Value = 0.850980, },
 						TopLeftAlpha = Input { Value = 1, }
 					},
+					UserControls = ordered() {
+						BackgroundOpacity = {
+							LINKS_Name = "背景の不透明度",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							ICS_ControlPage = "背景",
+							INP_Default = 1,
+							INP_Integer = false,
+							INP_External = false,
+							INP_MinScale = 0,
+							INP_MaxScale = 1,
+							INP_MinAllowed = 0,
+							INP_MaxAllowed = 1,
+							IC_Visible = true,
+						},
+					},
 					ViewInfo = OperatorInfo { Pos = { 220, 82.5 } },
 				},
 				Rectangle1 = RectangleMask {
 					Inputs = {
+						Level = Input { Value = 1, Expression = "Background1.BackgroundOpacity", },
 						Filter = Input { Value = FuID { "Fast Gaussian" }, },
 						MaskWidth = Input { Value = 1920, },
 						MaskHeight = Input { Value = 1080, },
