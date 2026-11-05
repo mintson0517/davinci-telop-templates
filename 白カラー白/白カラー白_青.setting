@@ -14,6 +14,14 @@
 					Source = "Font",
 					Name = "フォント",
 					Page = "テキスト",
+					ControlGroup = 4,
+				},
+				StyleControl = InstanceInput {
+					SourceOp = "Template",
+					Source = "Style",
+					Name = "書体",
+					Page = "テキスト",
+					ControlGroup = 4,
 				},
 				TextColorRed = InstanceInput {
 					SourceOp = "Template",
